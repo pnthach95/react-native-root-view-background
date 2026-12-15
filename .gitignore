@@ -6,7 +6,8 @@
 .expo/
 
 # VSCode
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 
 # Xcode
 #

@@ -37,13 +37,13 @@ or
 ## Usage
 
 ```js
-import { setRootViewBackgroundColor } from '@pnthach95/react-native-root-view-background';
+import {setRootViewBackgroundColor} from '@pnthach95/react-native-root-view-background';
 
 const Main = () => {
   useEffect(() => {
     setRootViewBackgroundColor('#ccc');
   }, []);
-}
+};
 ```
 
 ## For Expo users:

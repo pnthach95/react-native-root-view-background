@@ -1,0 +1,261 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["unicorn", "typescript", "react", "jest"],
+  "jsPlugins": [
+    "eslint-plugin-eslint-comments",
+    "eslint-plugin-react-native",
+    "eslint-plugin-perfectionist"
+  ],
+  "categories": {
+    "correctness": "off"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "env": {
+    "builtin": true,
+    "es6": true
+  },
+  "globals": {
+    "Map": "writable",
+    "Promise": "writable",
+    "Set": "writable",
+    "__DEV__": "writable",
+    "__dirname": "readonly",
+    "__fbBatchedBridgeConfig": "readonly",
+    "AbortController": "readonly",
+    "Blob": "writable",
+    "alert": "readonly",
+    "cancelAnimationFrame": "readonly",
+    "cancelIdleCallback": "readonly",
+    "clearImmediate": "writable",
+    "clearInterval": "readonly",
+    "clearTimeout": "readonly",
+    "console": "readonly",
+    "document": "readonly",
+    "ErrorUtils": "readonly",
+    "Event": "readonly",
+    "EventTarget": "readonly",
+    "exports": "readonly",
+    "fetch": "readonly",
+    "File": "writable",
+    "FileReader": "readonly",
+    "FormData": "readonly",
+    "global": "readonly",
+    "Headers": "readonly",
+    "module": "readonly",
+    "navigator": "readonly",
+    "process": "readonly",
+    "requestAnimationFrame": "writable",
+    "requestIdleCallback": "writable",
+    "require": "readonly",
+    "setImmediate": "writable",
+    "setInterval": "readonly",
+    "setTimeout": "readonly",
+    "queueMicrotask": "writable",
+    "URL": "readonly",
+    "URLSearchParams": "readonly",
+    "WebSocket": "writable",
+    "window": "readonly",
+    "XMLHttpRequest": "readonly"
+  },
+  "ignorePatterns": [
+    "**/.agents/**/*",
+    "**/skills/**/*",
+    "**/babel.config.js",
+    "**/metro.config.js",
+    "**/.prettierrc.js",
+    "**/jest.config.js",
+    "example/react-native.config.js",
+    "example/ios/**/*"
+  ],
+  "rules": {
+    "no-cond-assign": "warn",
+    "no-console": "error",
+    "no-const-assign": "error",
+    "no-control-regex": "warn",
+    "no-debugger": "warn",
+    "no-dupe-class-members": "error",
+    "no-dupe-keys": "error",
+    "no-ex-assign": "warn",
+    "no-extra-boolean-cast": "warn",
+    "no-func-assign": "warn",
+    "no-invalid-regexp": "warn",
+    "no-obj-calls": "warn",
+    "no-regex-spaces": "warn",
+    "no-sparse-arrays": "warn",
+    "no-unreachable": "error",
+    "use-isnan": "warn",
+    "valid-typeof": "warn",
+    "eqeqeq": ["error", "always"],
+    "no-alert": "warn",
+    "no-caller": "warn",
+    "no-div-regex": "warn",
+    "no-eval": "error",
+    "no-extend-native": "warn",
+    "no-extra-bind": "warn",
+    "no-fallthrough": "warn",
+    "no-labels": "warn",
+    "no-iterator": "warn",
+    "no-lone-blocks": "warn",
+    "no-new": "warn",
+    "no-new-func": "error",
+    "no-new-wrappers": "warn",
+    "no-proto": "warn",
+    "no-return-assign": "warn",
+    "no-script-url": "warn",
+    "no-self-compare": "warn",
+    "no-sequences": "warn",
+    "no-unused-expressions": "error",
+    "no-useless-escape": "warn",
+    "no-void": "warn",
+    "no-with": "warn",
+    "radix": "warn",
+    "yoda": "warn",
+    "no-delete-var": "warn",
+    "no-global-assign": "error",
+    "no-label-var": "warn",
+    "no-shadow": "warn",
+    "no-shadow-restricted-names": "warn",
+    "no-undef": "error",
+    "no-unused-vars": "error",
+    "eslint-comments/no-aggregating-enable": "warn",
+    "eslint-comments/no-unlimited-disable": "warn",
+    "eslint-comments/no-unused-disable": "warn",
+    "eslint-comments/no-unused-enable": "warn",
+    "no-array-constructor": "error",
+    "no-empty-character-class": "warn",
+    "no-bitwise": "warn",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-did-mount-set-state": "warn",
+    "react/no-did-update-set-state": "warn",
+    "react/no-string-refs": "error",
+    "react/no-unstable-nested-components": [
+      "error",
+      {
+        "allowAsProps": true
+      }
+    ],
+    "react/self-closing-comp": "warn",
+    "perfectionist/sort-jsx-props": [
+      "warn",
+      {
+        "ignoreCase": true,
+        "groups": ["key", "ref", "shorthand-prop", "unknown", "callback"],
+        "customGroups": [
+          {
+            "groupName": "callback",
+            "elementNamePattern": "^on.+"
+          },
+          {
+            "groupName": "ref",
+            "elementNamePattern": "^ref$"
+          },
+          {
+            "groupName": "key",
+            "elementNamePattern": "^key$"
+          }
+        ]
+      }
+    ],
+    "react-native/no-inline-styles": "error",
+    "jest/no-disabled-tests": "warn",
+    "jest/no-focused-tests": "warn",
+    "jest/no-identical-title": "warn",
+    "jest/valid-expect": "warn",
+    "no-var": "error",
+    "prefer-const": "error",
+    "react/jsx-curly-brace-presence": [
+      "warn",
+      {
+        "props": "never",
+        "children": "never"
+      }
+    ],
+    "react-native/sort-styles": [
+      "error",
+      "asc",
+      {
+        "ignoreClassNames": false,
+        "ignoreStyleProperties": false
+      }
+    ],
+    "react-native/no-single-element-style-arrays": "error",
+    "react-native/no-unused-styles": "warn",
+    "object-shorthand": ["error", "always"],
+    "react/rules-of-hooks": "error",
+    "react/static-components": "error",
+    "react/use-memo": "error",
+    "react/preserve-manual-memoization": "error",
+    "react/incompatible-library": "warn",
+    "react/immutability": "error",
+    "react/globals": "error",
+    "react/refs": "error",
+    "react/set-state-in-effect": "error",
+    "react/error-boundaries": "error",
+    "react/purity": "error",
+    "react/set-state-in-render": "error",
+    "react/unsupported-syntax": "warn",
+    "typescript/dot-notation": "warn",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": [
+      "error",
+      {
+        "allow": ["@typescript-eslint/"]
+      }
+    ],
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-array-delete": "error",
+    "typescript/no-base-to-string": "error",
+    "typescript/no-duplicate-type-constituents": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-for-in-array": "error",
+    "typescript/no-implied-eval": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-redundant-type-constituents": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-enum-comparison": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-unary-minus": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/require-await": "error",
+    "typescript/restrict-plus-operands": "error",
+    "typescript/restrict-template-expressions": "error",
+    "typescript/unbound-method": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "rules": {
+        "no-shadow": "error",
+        "typescript/no-floating-promises": "off",
+        "typescript/no-misused-promises": [
+          "error",
+          {
+            "checksVoidReturn": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,25 +1,25 @@
-import { useContext, useEffect } from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
 import {
   NavigationContainer,
   DarkTheme,
   DefaultTheme,
 } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { setRootViewBackgroundColor } from '../../../src';
-import { Provider, Context } from '../context';
+import {createStackNavigator} from '@react-navigation/stack';
+import {useContext, useEffect} from 'react';
+import {StatusBar, StyleSheet} from 'react-native';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {setRootViewBackgroundColor} from '../../../src';
+import {Provider, Context} from '../context';
 import Screen from '../screens';
-import type { RootStackParamList } from '../typings';
+import type {RootStackParamList} from '../typings';
 
 const styles = StyleSheet.create({
-  full: { flex: 1 },
+  full: {flex: 1},
 });
 
 const Stack = createStackNavigator<RootStackParamList>();
 
 const Container = () => {
-  const { state } = useContext(Context);
+  const {state} = useContext(Context);
   const selectTheme = state.isDark ? DarkTheme : DefaultTheme;
 
   useEffect(() => {
@@ -34,7 +34,7 @@ const Container = () => {
     <NavigationContainer theme={selectTheme}>
       <StatusBar barStyle={state.isDark ? 'light-content' : 'dark-content'} />
       <Stack.Navigator>
-        <Stack.Screen name="screen" component={Screen} />
+        <Stack.Screen component={Screen} name="screen" />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -1,4 +1,5 @@
-import { useContext } from 'react';
+import {useTheme} from '@react-navigation/native';
+import {useContext} from 'react';
 import {
   View,
   StyleSheet,
@@ -6,40 +7,39 @@ import {
   Text,
   ScrollView,
 } from 'react-native';
-import { useTheme } from '@react-navigation/native';
-import { Context } from '../context';
-import type { ScreenProps } from '../typings';
+import {Context} from '../context';
+import type {ScreenProps} from '../typings';
 
-const Screen = ({ navigation }: ScreenProps) => {
-  const { dispatch } = useContext(Context);
-  const { colors } = useTheme();
-  const primary = { backgroundColor: colors.primary };
+const Screen = ({navigation}: ScreenProps) => {
+  const {dispatch} = useContext(Context);
+  const {colors} = useTheme();
+  const primary = {backgroundColor: colors.primary};
   const canGoBack = navigation.canGoBack();
   const goBack = () => navigation.goBack();
   const goNext = () => navigation.push('screen');
-  const onSwitch = () => dispatch({ type: 'SWITCH_THEME' });
+  const onSwitch = () => dispatch({type: 'SWITCH_THEME'});
 
   return (
     <>
       <View style={styles.center}>
         {canGoBack && (
           <>
-            <TouchableOpacity onPress={goBack} style={[primary, styles.button]}>
+            <TouchableOpacity style={[primary, styles.button]} onPress={goBack}>
               <Text style={styles.whiteText}>Go back</Text>
             </TouchableOpacity>
             <View style={styles.space} />
           </>
         )}
-        <TouchableOpacity onPress={onSwitch} style={[primary, styles.button]}>
+        <TouchableOpacity style={[primary, styles.button]} onPress={onSwitch}>
           <Text style={styles.whiteText}>Switch theme</Text>
         </TouchableOpacity>
         <View style={styles.space} />
-        <TouchableOpacity onPress={goNext} style={[primary, styles.button]}>
+        <TouchableOpacity style={[primary, styles.button]} onPress={goNext}>
           <Text style={styles.whiteText}>Next screen</Text>
         </TouchableOpacity>
       </View>
       <ScrollView>
-        <Text style={{ color: colors.text }}>
+        <Text style={{color: colors.text}}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
           interdum ex quis facilisis molestie. Donec nec molestie velit, vitae
           consectetur metus. Sed rhoncus auctor felis, vitae pulvinar magna

@@ -1,5 +1,5 @@
+import {colord} from 'colord';
 import RootViewBackground from './NativeRootViewBackground';
-import { colord } from 'colord';
 
 export function setRootViewBackgroundColor(color: string) {
   const parsedColor = colord(color);
@@ -7,6 +7,6 @@ export function setRootViewBackgroundColor(color: string) {
     parsedColor.toRgb().r,
     parsedColor.toRgb().g,
     parsedColor.toRgb().b,
-    255
+    255,
   );
 }

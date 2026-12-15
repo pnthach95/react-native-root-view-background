@@ -1,8 +1,8 @@
-import type { ActionTypes, AppStateProps } from '../typings';
+import type {ActionTypes, AppStateProps} from '../typings';
 
 const Reducer: React.Reducer<AppStateProps, ActionTypes> = (
   prevState,
-  payload
+  payload,
 ) => {
   switch (payload.type) {
     case 'SWITCH_THEME':
@@ -15,6 +15,6 @@ const Reducer: React.Reducer<AppStateProps, ActionTypes> = (
   }
 };
 
-export const initState: AppStateProps = { isDark: false };
+export const initState: AppStateProps = {isDark: false};
 
 export default Reducer;
