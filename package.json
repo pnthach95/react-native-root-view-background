@@ -152,5 +152,8 @@
       "release-it"
     ],
     "version": "0.64.0"
+  },
+  "swiftpmConfig": {
+    "name": "react-native-root-view-background"
   }
 }

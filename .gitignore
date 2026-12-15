@@ -75,3 +75,4 @@ android/generated
 
 # React Native Nitro Modules
 nitrogen/
+example/ios/.gitignore
