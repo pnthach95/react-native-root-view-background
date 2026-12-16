@@ -20,11 +20,17 @@ Set background color of root view to fix white flash when using dark theme and n
 
 ## Installation
 
-`npm i @pnthach95/react-native-root-view-background --save`
+```bash
+npm i @pnthach95/react-native-root-view-background --save
+```
 
 or
 
-`yarn add @pnthach95/react-native-root-view-background`
+```bash
+yarn add @pnthach95/react-native-root-view-background
+```
+
+Don't forget going into the `ios` directory to execute a `pod install` (or `npx react-native spm update` if your app uses Swift Package Manager).
 
 > [!NOTE]
 > From v2, old arch is not supported

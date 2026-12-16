@@ -21,6 +21,7 @@
     "cpp",
     "*.podspec",
     "react-native.config.js",
+    "Package.swift",
     "!ios/build",
     "!android/build",
     "!android/gradle",
