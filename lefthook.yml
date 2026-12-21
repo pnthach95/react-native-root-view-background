@@ -3,7 +3,7 @@ pre-commit:
   commands:
     lint:
       glob: '*.{js,ts,jsx,tsx}'
-      run: npx oxlint {staged_files}
+      run: npm run lint
 
     types:
       glob: '*.{js,ts,jsx,tsx}'

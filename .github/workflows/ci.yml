@@ -122,8 +122,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.TURBO_CACHE_DIR }}
-          key: ${{ runner.os }}-turborepo-ios-${{ env.XCODE_VERSION }}-${{ hashFiles('yarn.lock', '**/Package.resolved') }}
-
+          key: ${{ runner.os }}-turborepo-ios-${{ hashFiles('yarn.lock') }}
           restore-keys: |
             ${{ runner.os }}-turborepo-ios-
 
@@ -141,10 +140,10 @@ jobs:
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
 
-      - name: Prepare iOS XCFrameworks for SPM
+      - name: Install iOS dependencies
         if: env.turbo_cache_hit != '1'
         run: |
-          yarn --cwd example ios-spm
+          yarn example react-native spm
 
       - name: Build example for iOS
         run: |
